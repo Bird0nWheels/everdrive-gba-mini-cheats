@@ -1,0 +1,11 @@
+# synthetic test cheat - text format
+# byte writes at various addrs
+00000040:AA
+00000041:BB
+00000042:CC
+00000100:DE
+00000101:AD
+00000102:BE
+00000103:EF
+08000200:01    ; cart-VA normalized to 0x200
+08000201:02

@@ -1,0 +1,47 @@
+# Official / patched firmware — never publish
+*.gba
+*.gba.*
+bak/
+GBASYS/
+**/GBAOS.gba
+GBAOS_*.gba
+
+# IDA
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.idb
+tools/idbcopy/
+
+# Build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.o
+*.elf
+*.bin
+tools/payload/stub.S
+tools/payload/cheats.bin
+tools/payload/cheats.elf
+tools/payload/cheats.o
+tools/payload/stub.bin
+tools/payload/stub.elf
+tools/payload/stub.o
+tools/payload/patched_*.bin
+
+# Third-party / local dumps
+edio-src/
+tools/disasm/
+tools/tests/online/
+.claude/
+memory/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
