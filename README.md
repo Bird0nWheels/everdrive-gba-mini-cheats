@@ -6,7 +6,7 @@ card; the patch is written into the game already loaded in PSRAM, then the
 original launch path (saves included) continues.
 
 This is a patch against stock `GBAOS.gba`. The official OS is not redistributed
-here. Build locally against a copy from your own card.
+here. Apply the IPS or BPS file in `patches/` to a copy from your own card.
 
 **Status:** v1.0 on hardware. Cheats apply from `CHEATS/`; stock Start still
 loads the original save. IPS and EDCH share the same apply path.
@@ -33,15 +33,34 @@ returns to the file browser. No cheat selected means a normal stock launch.
 
 ## Install
 
-1. Back up `GBASYS/GBAOS.gba` from the SD card.
-2. Build (see below) or copy a known-good `GBAOS_cheats_working.gba` over
-   `GBASYS/GBAOS.gba`.
-3. Create `CHEATS/` in the SD root.
-4. Put cheat files in `CHEATS/` (max 16 listed; first 16 matching names).
-5. Eject the card, boot the EverDrive, open a game, choose **Cheats**.
+The firmware is shipped as **IPS and BPS** patches, not as `GBAOS.gba`. Apply
+either file from [`patches/`](patches/) to a **copy** of stock `GBASYS/GBAOS.gba`.
 
-Stock OS lives at `bak/GBASYS/GBAOS.gba` in this tree (MD5
-`5746dd663f8579240928c03edfb9c086`). Restore that file if you want to go back.
+| File | Use with |
+| --- | --- |
+| [`patches/everdrive-gba-mini-cheats-v1.0.0.bps`](patches/everdrive-gba-mini-cheats-v1.0.0.bps) | [Flips](https://github.com/Alcaro/Flips/releases), MultiPatch, beat, [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) — preferred; checks you have the right OS |
+| [`patches/everdrive-gba-mini-cheats-v1.0.0.ips`](patches/everdrive-gba-mini-cheats-v1.0.0.ips) | Flips, Lunar IPS, MultiPatch, Rom Patcher JS, most “IPS patcher” tools |
+
+Stock image this patch expects:
+
+| | |
+| --- | --- |
+| File | `GBASYS/GBAOS.gba` from an EverDrive GBA mini |
+| Size | 131072 bytes (128 KiB) |
+| MD5 | `5746dd663f8579240928c03edfb9c086` |
+| CRC32 | `78350881` |
+
+Patched result MD5 `752f8cad4a5a3abc556d003e0d5cae09`. If the BPS source
+checksum fails, you have a different OS build — do not force an IPS apply.
+
+1. Copy `GBASYS/GBAOS.gba` off the SD card (keep the original).
+2. Open Flips (or Lunar IPS). Patch that copy with the `.bps` or `.ips`.
+3. Put the patched file back as `GBASYS/GBAOS.gba`.
+4. Create `CHEATS/` in the SD root and drop `.cht` / `.ips` / `.edch` files
+   there (max 16 listed).
+5. Eject, boot, highlight a game, choose **Cheats**.
+
+Restore the unpatched backup if you want stock OS back.
 
 ---
 
@@ -97,10 +116,11 @@ three formats live in `tools/tests/fixtures/`.
 
 ---
 
-## Build
+## Build from source
 
-Needs [devkitARM](https://devkitpro.org/) (`arm-none-eabi-gcc` / `ld` / `objcopy`
-/ `nm`) and Python 3.
+Only needed if you are changing the payload. Otherwise use the IPS/BPS files
+above. Needs [devkitARM](https://devkitpro.org/) (`arm-none-eabi-gcc` / `ld` /
+`objcopy` / `nm`) and Python 3.
 
 ```text
 python tools/payload/build_and_patch.py
@@ -118,8 +138,9 @@ Put stock `GBAOS.gba` at `bak/GBASYS/GBAOS.gba`, or set `GBAOS_STOCK`. Optional
 
 | File | Contents |
 | --- | --- |
+| [patches/README.md](patches/README.md) | IPS/BPS files, checksums, which patcher to use |
 | [docs/how-the-patches-work.md](docs/how-the-patches-work.md) | Firmware hooks, memory map, apply path, why each patch exists |
-| [docs/testing.md](docs/testing.md) | Hardware checklist before any public release |
+| [docs/testing.md](docs/testing.md) | Hardware checklist |
 
 ---
 
